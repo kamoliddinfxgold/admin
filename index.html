@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - O'zarxiv</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b5998 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-10 px-6 text-white overflow-x-hidden">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-full h-full text-white fill-current drop-shadow-lg">
+                        <path d="M50 5 L95 90 L5 90 Z M50 25 L75 80 L25 80 Z" />
+                        <path d="M45 40 L55 40 L55 60 L45 60 Z" transform="rotate(20 50 50)" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black uppercase tracking-tighter leading-tight">Admin Panel</h1>
+                    <p class="text-sm font-bold opacity-70 uppercase tracking-widest italic">O'zarxiv Agentligi Boshqaruvi</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-xs font-bold opacity-50 uppercase tracking-[0.2em]">Sana:</p>
+                <p id="currentDate" class="text-lg font-bold">--.--.----</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Add User Form -->
+            <div class="lg:col-span-4 glass rounded-[32px] p-8 shadow-2xl relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-400 to-indigo-500"></div>
+                <h3 class="text-xl font-black mb-6 flex items-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                    YANGI FOYDALANUVCHI
+                </h3>
+                <form id="registerForm" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60">Ism va Familiya</label>
+                        <input type="text" id="name" required placeholder="To'liq ism..."
+                            class="w-full px-5 py-4 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/40 placeholder:text-white/30 text-white transition-all text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60">Login (Email kabi ishlatiladi)</label>
+                        <input type="text" id="login" required placeholder="masalan: alisher_99"
+                            class="w-full px-5 py-4 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/40 placeholder:text-white/30 text-white transition-all text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60">Maxfiy parol</label>
+                        <input type="password" id="password" required placeholder="Kamida 6 belgi..."
+                            class="w-full px-5 py-4 bg-white/10 border border-white/20 rounded-2xl focus:outline-none focus:ring-2 focus:ring-white/40 placeholder:text-white/30 text-white transition-all text-lg">
+                    </div>
+
+                    <div id="message" class="hidden text-sm p-4 rounded-2xl border font-bold animate-pulse"></div>
+
+                    <button type="submit" id="submitBtn"
+                        class="w-full bg-white text-[#1e3a8a] font-black text-xl py-5 rounded-2xl hover:bg-opacity-90 active:scale-[0.97] transition-all shadow-xl uppercase tracking-widest">
+                        QO'SHISH
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: User List -->
+            <div class="lg:col-span-8 glass rounded-[32px] p-8 shadow-2xl min-h-[500px] flex flex-col">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-xl font-black flex items-center gap-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4.354a4 4 0 110 15.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        FOYDALANUVCHILAR RO'YXATI
+                    </h3>
+                    <div id="userCount" class="bg-white/10 px-4 py-1.5 rounded-full text-sm font-bold border border-white/20">
+                        Jami: --
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto flex-1 custom-scrollbar">
+                    <table class="w-full text-left">
+                        <thead class="text-xs font-black uppercase tracking-[0.2em] opacity-40 border-b border-white/10">
+                            <tr>
+                                <th class="pb-4 px-4">Ism va Familiya</th>
+                                <th class="pb-4 px-4">Login</th>
+                                <th class="pb-4 px-4 text-center">Harakat</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody" class="divide-y divide-white/5">
+                            <!-- Users will be loaded here -->
+                            <tr><td colspan="3" class="py-10 text-center opacity-50 italic">Yuklanmoqda...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center opacity-40 text-sm font-black tracking-[0.3em] uppercase">
+            &copy; 2026 Technocorp &bull; Arxi Web Management System
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB8v5dqCqZckeQfdYyJ19u2Lyp0ecnwd4Q",
+            authDomain: "arxi-ac0af.firebaseapp.com",
+            projectId: "arxi-ac0af",
+            storageBucket: "arxi-ac0af.firebasestorage.app",
+            messagingSenderId: "617316762988",
+            appId: "1:617316762988:web:6dd45f3b6624db81ca1f49",
+            measurementId: "G-DXZ0YYDRHR"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // UI Elements
+        const form = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const message = document.getElementById('message');
+        const userTableBody = document.getElementById('userTableBody');
+        const userCountDisplay = document.getElementById('userCount');
+        const currentDateDisplay = document.getElementById('currentDate');
+
+        // Set current date
+        currentDateDisplay.innerText = new Date().toLocaleDateString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+        const getInternalEmail = (username) => {
+            return `${username.toLowerCase().trim()}@arxi.app`;
+        };
+
+        const loadUsers = async () => {
+            userTableBody.innerHTML = '<tr><td colspan="3" class="py-10 text-center opacity-50 italic">Yuklanmoqda...</td></tr>';
+            try {
+                const querySnapshot = await getDocs(collection(db, 'users'));
+                userTableBody.innerHTML = '';
+                let count = 0;
+                
+                querySnapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const id = docSnap.id;
+                    count++;
+                    
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-white/5 transition-colors group";
+                    tr.innerHTML = `
+                        <td class="py-4 px-4 font-semibold">${data.name || 'Noma\'lum'}</td>
+                        <td class="py-4 px-4 font-mono text-sm opacity-70">${data.login || '---'}</td>
+                        <td class="py-4 px-4 text-center">
+                            <button class="delete-btn px-4 py-1.5 bg-red-500/20 hover:bg-red-500/40 text-red-300 text-xs font-black rounded-lg border border-red-500/30 transition-all active:scale-[0.95] opacity-0 group-hover:opacity-100" 
+                                    data-id="${id}" data-name="${data.name}">
+                                O'CHIRISH
+                            </button>
+                        </td>
+                    `;
+                    userTableBody.appendChild(tr);
+                });
+
+                userCountDisplay.innerText = `Jami: ${count}`;
+                
+                if (count === 0) {
+                    userTableBody.innerHTML = '<tr><td colspan="3" class="py-10 text-center opacity-50 italic">Foydalanuvchilar mavjud emas</td></tr>';
+                }
+
+                // Add delete listeners
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const uid = e.target.getAttribute('data-id');
+                        const userName = e.target.getAttribute('data-name');
+                        if (confirm(`Rostdan ham "${userName}" foydalanuvchisini o'chirmoqchimisiz? (Diqqat: Faqat ma'lumotlar bazasidan o'chadi, Auth tizimidan emas)`)) {
+                            try {
+                                await deleteDoc(doc(db, 'users', uid));
+                                loadUsers();
+                            } catch (error) {
+                                alert("O'chirishda xatolik: " + error.message);
+                            }
+                        }
+                    });
+                });
+
+            } catch (err) {
+                console.error(err);
+                userTableBody.innerHTML = '<tr><td colspan="3" class="py-10 text-center text-red-300 italic">Yuklashda xatolik yuz berdi</td></tr>';
+            }
+        };
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const login = document.getElementById('login').value;
+            const password = document.getElementById('password').value;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'YARATILMOQDA...';
+            message.className = 'hidden';
+
+            const internalEmail = getInternalEmail(login);
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, internalEmail, password);
+                await updateProfile(userCredential.user, { displayName: name });
+                
+                await setDoc(doc(db, 'users', userCredential.user.uid), {
+                    name,
+                    login,
+                    createdAt: new Date().toISOString()
+                });
+
+                message.innerText = "Hisob yaratildi! ✅";
+                message.className = "text-green-300 bg-green-900/50 p-4 rounded-2xl border border-green-500/50 block";
+                form.reset();
+                loadUsers();
+            } catch (err) {
+                console.error(err);
+                let errorText = "Xatolik yuz berdi.";
+                if (err.code === 'auth/email-already-in-use') {
+                    errorText = "Ushbu login band! ❌";
+                } else if (err.code === 'auth/weak-password') {
+                    errorText = "Parol juda kuchsiz! ❌";
+                }
+                message.innerText = errorText;
+                message.className = "text-red-300 bg-red-900/50 p-4 rounded-2xl border border-red-500/50 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'QO\'SHISH';
+            }
+        };
+
+        // Initial load
+        loadUsers();
+    </script>
+</body>
+</html>
